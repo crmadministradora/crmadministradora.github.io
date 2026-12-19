@@ -1,0 +1,13 @@
+/* 19/12/2026 (Claude): a página da Copa (feita pelo Muse/Alvaro, em copa/) dentro da aba Copa do Infinito.
+   O quadro tem a altura da tela (menos o topo), porque a página da Copa tem menu lateral fixo e rola por dentro. */
+.copa-pagina { padding-top: 12px; }
+.copa-quadro {
+  display: block; width: 100%; border: 0; border-radius: 16px;
+  height: calc(100vh - 150px); height: calc(100dvh - 150px); min-height: 560px;
+  background: #0d0620; color-scheme: dark;
+}
+.copa-quadro-rodape { margin: 10px 0 0; text-align: right; font-size: .92rem; }
+@media (max-width: 720px) {
+  .copa-pagina { padding-left: 0; padding-right: 0; }
+  .copa-quadro { border-radius: 0; height: calc(100dvh - 110px); }
+}
