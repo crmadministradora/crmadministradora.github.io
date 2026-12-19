@@ -1,13 +1,15 @@
 /* 19/12/2026 (Claude): a página da Copa (feita pelo Muse/Alvaro, em copa/) dentro da aba Copa do Infinito.
-   O quadro tem a altura da tela (menos o topo), porque a página da Copa tem menu lateral fixo e rola por dentro. */
+   O quadro tem a altura do espaço livre da tela (o copa-pagina.js mede o topo e o mini player da rádio);
+   a altura daqui é só a de partida, antes do JS. Celular e PC: provado em 375, 768, 1024 e 1280 px. */
 .copa-pagina { padding-top: 12px; }
 .copa-quadro {
   display: block; width: 100%; border: 0; border-radius: 16px;
-  height: calc(100vh - 150px); height: calc(100dvh - 150px); min-height: 560px;
+  height: calc(100vh - 180px); height: calc(100dvh - 180px); min-height: 480px;
   background: #0d0620; color-scheme: dark;
 }
 .copa-quadro-rodape { margin: 10px 0 0; text-align: right; font-size: .92rem; }
 @media (max-width: 720px) {
-  .copa-pagina { padding-left: 0; padding-right: 0; }
-  .copa-quadro { border-radius: 0; height: calc(100dvh - 110px); }
+  /* no celular o quadro vai de ponta a ponta (o #conteudo tem 16 px de cada lado) */
+  .copa-quadro { width: calc(100% + 32px); margin: 0 -16px; border-radius: 0; }
+  .copa-quadro-rodape { text-align: center; }
 }

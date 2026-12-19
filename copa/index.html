@@ -489,6 +489,7 @@
   .team.open:hover{background:rgba(255,197,49,.12)}
   .team[hidden]{display:none}
   .teams-empty{color:var(--muted);padding:22px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+  @media (max-width:1180px){ .teams-grid{grid-template-columns:repeat(3,1fr)} } /* CRM 19/12: 4 colunas apertavam o nome entre ~1000 e 1180 px */
   @media (max-width:920px){ .teams-grid{grid-template-columns:repeat(3,1fr)} }
   @media (max-width:680px){ .teams-grid{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:400px){ .teams-grid{grid-template-columns:1fr} }
