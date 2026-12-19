@@ -1780,6 +1780,14 @@ function iniciarCopa(VIVO) {
     ]
   };
 
+  function nomeDoTime(v) {
+    /* nos jogos e no MVP o time vem pelo id (fenix-gaming): mostra o nome da lista de equipes */
+    if (!v) return null;
+    v = String(v);
+    var eqs = VIVO && Array.isArray(VIVO.equipes) ? VIVO.equipes : [];
+    for (var i = 0; i < eqs.length; i++) if (eqs[i] && eqs[i].id === v && eqs[i].nome) return String(eqs[i].nome).slice(0, 60);
+    return v.slice(0, 60);
+  }
   function placarDe(j) {
     return typeof j.placar1 === "number" && typeof j.placar2 === "number" ? [j.placar1, j.placar2] : null;
   }
@@ -1812,7 +1820,7 @@ function iniciarCopa(VIVO) {
       });
       if (!dele.length) return;
       var eqs = [];
-      function idx(n) { n = String(n || "A definir").slice(0, 60); var k = eqs.indexOf(n); if (k < 0) { eqs.push(n); k = eqs.length - 1; } return k; }
+      function idx(n) { n = nomeDoTime(n) || "A definir"; var k = eqs.indexOf(n); if (k < 0) { eqs.push(n); k = eqs.length - 1; } return k; }
       g.jogos = dele.map(function (j) { return { rodada: parseInt(j.rodada, 10) || 1, a: idx(j.time1), b: idx(j.time2), placar: placarDe(j) }; });
       while (eqs.length < 4) eqs.push(null);
       g.equipes = eqs;
@@ -1822,8 +1830,8 @@ function iniciarCopa(VIVO) {
       jogos.filter(function (j) { return !/^grupo/i.test(String(j.fase || "").trim()) && faseChave(j.fase) === chave; })
         .forEach(function (j, i) {
           var alvo = fase.jogos[i] || (fase.jogos[i] = { rotulo: "Jogo " + (i + 1) });
-          alvo.casa = j.time1 ? String(j.time1).slice(0, 60) : null;
-          alvo.fora = j.time2 ? String(j.time2).slice(0, 60) : null;
+          alvo.casa = nomeDoTime(j.time1);
+          alvo.fora = nomeDoTime(j.time2);
           alvo.placar = placarDe(j);
           alvo.data = quandoCurto(j.data_hora);
           alvo.link = typeof j.transmissao_url === "string" && /^https:\/\/[^\s"'<>]+$/.test(j.transmissao_url) ? j.transmissao_url : null;
@@ -1959,7 +1967,7 @@ function iniciarCopa(VIVO) {
     MVP_RANKING = VIVO.ranking_mvp.filter(function (p) { return p && p.jogador; }).slice(0, 300).map(function (p) {
       var mvps = Number(p.mvps) || 0;
       return {
-        jogador: String(p.jogador).slice(0, 40), equipe: String(p.equipe || "").slice(0, 60),
+        jogador: String(p.jogador).slice(0, 40), equipe: nomeDoTime(p.equipe) || "",
         partidas: p.partidas, mvps: mvps,
         pontosNota: typeof p.pontos === "number" ? p.pontos - 5 * mvps : Number(p.pontosNota) || 0,
         kills: p.kills, mortes: p.mortes, assistencias: p.assistencias
